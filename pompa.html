@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="T1 Pusula: insülin rezervuarı takibi ve infüzyon seti sorunlarının kaydı ve analizi.">
+  <title>T1 Pusula | Pompa &amp; Set</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/pompa.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="container ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="T1 Pusula logosu: mavi halka içinde pusula iğnesi" width="40" height="40">
+        <span>T1 Pusula</span>
+      </a>
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Panel</a></li>
+          <li><a href="glikoz.html">Glikoz</a></li>
+          <li><a href="pompa.html">Pompa</a></li>
+          <li><a href="harita.html">Harita</a></li>
+          <li><a href="takvim.html">Takvim</a></li>
+          <li><a href="yasam.html">Yaşam</a></li>
+          <li><a href="acil.html">Acil Kart</a></li>
+        </ul>
+      </nav>
+      <div class="ust-eylemler">
+        <button class="tema-dugmesi" id="temaDugmesi" type="button" aria-label="Karanlık moda geç" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+        <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="anaMenu">
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="uyari-bandi" role="note">
+    <div class="container">
+      <p>⚕️ Bu site kişisel takip amaçlıdır, tıbbi tavsiye yerine geçmez. İnsülin dozu ve tedavi kararları için doktoruna danış.</p>
+    </div>
+  </div>
+
+  <main id="icerik" class="container">
+    <section class="sayfa-baslik">
+      <h1>Pompa &amp; İnfüzyon Seti</h1>
+      <p>Rezervuardaki insülini takip et, set sorunlarını kaydet. Kayıtlar arttıkça hangi sorunun hangi bölgede sık yaşandığı ortaya çıkar.</p>
+    </section>
+
+    <div class="izgara izgara-iki bolum">
+      <section class="kart" aria-labelledby="rezervuarBaslik">
+        <h2 id="rezervuarBaslik">Rezervuar</h2>
+        <div class="rezervuar-duzeni">
+          <div class="rezervuar-gorsel" id="rezervuarGorsel" role="img" aria-label="Rezervuar doluluk göstergesi">
+            <div class="rezervuar-sivi" id="rezervuarSivi"></div>
+          </div>
+          <div>
+            <p class="buyuk-sayi" id="rezervuarKalan">–</p>
+            <p class="soluk" id="rezervuarAciklama">Henüz rezervuar kaydı yok.</p>
+          </div>
+        </div>
+
+        <form class="form" id="rezervuarFormu" novalidate>
+          <fieldset class="form-alani">
+            <legend>Kayıt türü <span class="zorunlu" aria-hidden="true">*</span></legend>
+            <div class="secim-grubu">
+              <label class="secim"><input type="radio" name="rezervuarTuru" value="dolum" required checked> Yeni dolum yaptım</label>
+              <label class="secim"><input type="radio" name="rezervuarTuru" value="kalan" required> Pompadaki kalanı giriyorum</label>
+            </div>
+            <span class="alan-hata" id="rezervuarTuruHata" aria-live="polite"></span>
+          </fieldset>
+          <div class="form-alani">
+            <label for="rezervuarMiktari">Miktar (ünite) <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input type="number" id="rezervuarMiktari" name="miktar" required min="1" max="300" step="1" inputmode="numeric" aria-describedby="rezervuarMiktariHata">
+            <span class="alan-hata" id="rezervuarMiktariHata" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn">Kaydet</button>
+        </form>
+      </section>
+
+      <section class="kart" aria-labelledby="sorunFormBaslik">
+        <h2 id="sorunFormBaslik">Set sorunu kaydet</h2>
+        <form class="form" id="sorunFormu" novalidate>
+          <div class="iki-sutun">
+            <div class="form-alani">
+              <label for="sorunTuru">Sorun <span class="zorunlu" aria-hidden="true">*</span></label>
+              <select id="sorunTuru" name="tur" required aria-describedby="sorunTuruHata"></select>
+              <span class="alan-hata" id="sorunTuruHata" aria-live="polite"></span>
+            </div>
+            <div class="form-alani">
+              <label for="sorunBolgesi">Set bölgesi <span class="zorunlu" aria-hidden="true">*</span></label>
+              <select id="sorunBolgesi" name="bolge" required aria-describedby="sorunBolgesiHata"></select>
+              <span class="alan-hata" id="sorunBolgesiHata" aria-live="polite"></span>
+            </div>
+          </div>
+          <fieldset class="form-alani">
+            <legend>Şiddet <span class="zorunlu" aria-hidden="true">*</span></legend>
+            <div class="secim-grubu">
+              <label class="secim"><input type="radio" name="siddet" value="hafif" required> Hafif</label>
+              <label class="secim"><input type="radio" name="siddet" value="orta" required> Orta</label>
+              <label class="secim"><input type="radio" name="siddet" value="ciddi" required> Ciddi</label>
+            </div>
+            <span class="alan-hata" id="siddetHata" aria-live="polite"></span>
+          </fieldset>
+          <div class="form-alani">
+            <label for="sorunZamani">Ne zaman? <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input type="datetime-local" id="sorunZamani" name="zaman" required data-gecmis="true" aria-describedby="sorunZamaniHata">
+            <span class="alan-hata" id="sorunZamaniHata" aria-live="polite"></span>
+          </div>
+          <label class="secim"><input type="checkbox" id="setDegisti" name="setDegisti"> Bu sorun yüzünden set erken değiştirildi</label>
+          <div class="form-alani">
+            <label for="sorunNotu">Not (isteğe bağlı)</label>
+            <textarea id="sorunNotu" name="not" maxlength="200" placeholder="Ör. gece oklüzyon alarmı verdi, şeker 280'e çıktı" aria-describedby="sorunNotuHata"></textarea>
+            <span class="alan-hata" id="sorunNotuHata" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn">Sorunu kaydet</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="kart bolum" aria-labelledby="analizBaslik">
+      <h2 id="analizBaslik">Sorun analizi</h2>
+      <p class="icgoru" id="icgoruMetni"></p>
+      <div class="istatistik-izgarasi bolum">
+        <div class="istatistik"><strong id="istToplamSorun">0</strong><span>Toplam sorun</span></div>
+        <div class="istatistik"><strong id="istSon30">0</strong><span>Son 30 gün</span></div>
+        <div class="istatistik"><strong id="istSetOmru">–</strong><span>Ort. set ömrü</span></div>
+        <div class="istatistik"><strong id="istErkenOrani">–</strong><span>Erken değişen set</span></div>
+      </div>
+      <div class="izgara izgara-iki">
+        <div>
+          <h3>Sorun türlerine göre</h3>
+          <ul class="cubuk-grafik" id="turGrafigi"></ul>
+        </div>
+        <div>
+          <h3>Bölgelere göre</h3>
+          <ul class="cubuk-grafik" id="bolgeGrafigi"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="kart bolum" aria-labelledby="gecmisBaslik">
+      <h2 id="gecmisBaslik">Sorun geçmişi</h2>
+      <div class="arac-cubugu">
+        <div class="arac-alani">
+          <label for="sorunFiltresi">Sorun türüne göre filtrele</label>
+          <select id="sorunFiltresi">
+            <option value="tumu">Tüm sorunlar</option>
+          </select>
+        </div>
+      </div>
+      <ul class="kayit-listesi" id="sorunListesi"></ul>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="container alt-ic">
+      <p>© <span id="yil">2026</span> T1 Pusula · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>Tüm kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>

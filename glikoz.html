@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="T1 Pusula glikoz günlüğü: ölçüm ekle, filtrele, grafik ve istatistikleri gör.">
+  <title>T1 Pusula | Glikoz Günlüğü</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/glikoz.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="container ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="T1 Pusula logosu: mavi halka içinde pusula iğnesi" width="40" height="40">
+        <span>T1 Pusula</span>
+      </a>
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Panel</a></li>
+          <li><a href="glikoz.html">Glikoz</a></li>
+          <li><a href="pompa.html">Pompa</a></li>
+          <li><a href="harita.html">Harita</a></li>
+          <li><a href="takvim.html">Takvim</a></li>
+          <li><a href="yasam.html">Yaşam</a></li>
+          <li><a href="acil.html">Acil Kart</a></li>
+        </ul>
+      </nav>
+      <div class="ust-eylemler">
+        <button class="tema-dugmesi" id="temaDugmesi" type="button" aria-label="Karanlık moda geç" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+        <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="anaMenu">
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="uyari-bandi" role="note">
+    <div class="container">
+      <p>⚕️ Bu site kişisel takip amaçlıdır, tıbbi tavsiye yerine geçmez. İnsülin dozu ve tedavi kararları için doktoruna danış.</p>
+    </div>
+  </div>
+
+  <main id="icerik" class="container">
+    <section class="sayfa-baslik">
+      <h1>Glikoz Günlüğü</h1>
+      <p>Ölçümlerini kaydet, döneme ve duruma göre filtrele. Doktor kontrolüne giderken listeyi CSV olarak indirebilir veya yazdırabilirsin.</p>
+    </section>
+
+    <div class="izgara izgara-yan bolum">
+      <section class="kart yazdirma-gizle" aria-labelledby="formBaslik">
+        <h2 id="formBaslik">Ölçüm ekle</h2>
+        <form class="form" id="olcumFormu" novalidate>
+          <div class="iki-sutun">
+            <div class="form-alani">
+              <label for="olcumDegeri">Glikoz (mg/dL) <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="number" id="olcumDegeri" name="deger" required min="20" max="600" step="1" inputmode="numeric" aria-describedby="olcumDegeriHata">
+              <span class="alan-hata" id="olcumDegeriHata" aria-live="polite"></span>
+            </div>
+            <div class="form-alani">
+              <label for="olcumZamani">Tarih ve saat <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="datetime-local" id="olcumZamani" name="zaman" required data-gecmis="true" aria-describedby="olcumZamaniHata">
+              <span class="alan-hata" id="olcumZamaniHata" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-alani">
+            <label for="olcumEtiketi">Etiket <span class="zorunlu" aria-hidden="true">*</span></label>
+            <select id="olcumEtiketi" name="etiket" required aria-describedby="olcumEtiketiHata"></select>
+            <span class="alan-hata" id="olcumEtiketiHata" aria-live="polite"></span>
+          </div>
+          <div class="form-alani">
+            <label for="olcumNotu">Not (isteğe bağlı)</label>
+            <textarea id="olcumNotu" name="not" maxlength="120" placeholder="Ör. Antrenman sonrası, pizza akşamı…" aria-describedby="olcumNotuHata"></textarea>
+            <span class="alan-hata" id="olcumNotuHata" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn">💾 Kaydet</button>
+        </form>
+      </section>
+
+      <section class="kart" aria-labelledby="istatistikBaslik">
+        <h2 id="istatistikBaslik">Seçili dönemin özeti</h2>
+        <div class="istatistik-izgarasi">
+          <div class="istatistik"><strong id="istOrtalama">–</strong><span>Ortalama</span></div>
+          <div class="istatistik"><strong id="istEnDusuk">–</strong><span>En düşük</span></div>
+          <div class="istatistik"><strong id="istEnYuksek">–</strong><span>En yüksek</span></div>
+          <div class="istatistik"><strong id="istHedef">–</strong><span>Hedefte</span></div>
+        </div>
+        <p class="soluk" id="istOlcumSayisi"></p>
+      </section>
+    </div>
+
+    <section class="kart bolum" aria-labelledby="grafikBaslik">
+      <h2 id="grafikBaslik">Grafik</h2>
+      <div class="grafik-kutusu" id="glikozGrafik"></div>
+    </section>
+
+    <section class="kart bolum" aria-labelledby="kayitBaslik">
+      <h2 id="kayitBaslik">Kayıtlar</h2>
+      <div class="arac-cubugu yazdirma-gizle">
+        <div class="arac-alani">
+          <label for="olcumArama">Ara (not, etiket veya değer)</label>
+          <input type="search" id="olcumArama" placeholder="Ör. spor, pizza, 65…" autocomplete="off">
+        </div>
+        <div class="arac-alani">
+          <label for="donemSecimi">Dönem</label>
+          <select id="donemSecimi">
+            <option value="24">Son 24 saat</option>
+            <option value="168" selected>Son 7 gün</option>
+            <option value="720">Son 30 gün</option>
+            <option value="tumu">Tümü</option>
+          </select>
+        </div>
+        <div class="arac-alani">
+          <label for="etiketFiltresi">Etiket</label>
+          <select id="etiketFiltresi">
+            <option value="tumu">Tüm etiketler</option>
+          </select>
+        </div>
+        <div class="cipler" role="group" aria-label="Duruma göre filtrele">
+          <button type="button" class="cip aktif" data-durum="tumu" aria-pressed="true">Tümü</button>
+          <button type="button" class="cip durum-cip durum-dusuk" data-durum="dusuk" aria-pressed="false">⬇ Düşük</button>
+          <button type="button" class="cip durum-cip durum-hedef" data-durum="hedef" aria-pressed="false">✔ Hedefte</button>
+          <button type="button" class="cip durum-cip durum-yuksek" data-durum="yuksek" aria-pressed="false">⬆ Yüksek</button>
+        </div>
+      </div>
+
+      <p class="soluk" id="kayitSayisi" aria-live="polite"></p>
+      <ul class="kayit-listesi" id="olcumListesi"></ul>
+
+      <div class="dugme-grubu yazdirma-gizle">
+        <button type="button" class="btn btn-ikincil" id="csvDugme">⬇ CSV indir</button>
+        <button type="button" class="btn btn-ikincil" id="yazdirDugme">🖨 Yazdır</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="container alt-ic">
+      <p>© <span id="yil">2026</span> T1 Pusula · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>Tüm kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>

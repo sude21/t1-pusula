@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="T1 Pusula acil durum kartı: yazdırılabilir diyabet bilgi kartı.">
+  <title>T1 Pusula | Acil Durum Kartı</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/acil.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="container ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="T1 Pusula logosu: mavi halka içinde pusula iğnesi" width="40" height="40">
+        <span>T1 Pusula</span>
+      </a>
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Panel</a></li>
+          <li><a href="glikoz.html">Glikoz</a></li>
+          <li><a href="pompa.html">Pompa</a></li>
+          <li><a href="harita.html">Harita</a></li>
+          <li><a href="takvim.html">Takvim</a></li>
+          <li><a href="yasam.html">Yaşam</a></li>
+          <li><a href="acil.html">Acil Kart</a></li>
+        </ul>
+      </nav>
+      <div class="ust-eylemler">
+        <button class="tema-dugmesi" id="temaDugmesi" type="button" aria-label="Karanlık moda geç" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+        <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="anaMenu">
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="uyari-bandi" role="note">
+    <div class="container">
+      <p>⚕️ Bu site kişisel takip amaçlıdır, tıbbi tavsiye yerine geçmez. İnsülin dozu ve tedavi kararları için doktoruna danış.</p>
+    </div>
+  </div>
+
+  <main id="icerik" class="container">
+    <section class="sayfa-baslik yazdirma-gizle">
+      <h1>Acil Durum Kartı</h1>
+      <p>Bilgilerini gir, kartın oluşsun. Yazdırıp cüzdanında taşıyabilir ya da ekran görüntüsünü telefonunun kilit ekranına koyabilirsin.</p>
+    </section>
+
+    <div class="izgara izgara-iki bolum">
+      <section class="kart yazdirma-gizle" aria-labelledby="formBaslik">
+        <h2 id="formBaslik">Kart bilgileri</h2>
+        <form class="form" id="acilFormu" novalidate>
+          <div class="iki-sutun">
+            <div class="form-alani">
+              <label for="adSoyad">Ad Soyad <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="text" id="adSoyad" name="adSoyad" required minlength="3" maxlength="50" autocomplete="name" aria-describedby="adSoyadHata">
+              <span class="alan-hata" id="adSoyadHata" aria-live="polite"></span>
+            </div>
+            <div class="form-alani">
+              <label for="kanGrubu">Kan grubu</label>
+              <select id="kanGrubu" name="kanGrubu" aria-describedby="kanGrubuHata">
+                <option value="">Belirtmek istemiyorum</option>
+                <option>0 Rh+</option>
+                <option>0 Rh-</option>
+                <option>A Rh+</option>
+                <option>A Rh-</option>
+                <option>B Rh+</option>
+                <option>B Rh-</option>
+                <option>AB Rh+</option>
+                <option>AB Rh-</option>
+              </select>
+              <span class="alan-hata" id="kanGrubuHata" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="iki-sutun">
+            <div class="form-alani">
+              <label for="insulinTuru">Kullandığı insülin <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="text" id="insulinTuru" name="insulinTuru" required minlength="2" maxlength="40" placeholder="Ör. hızlı etkili insülin (pompa)" aria-describedby="insulinTuruHata">
+              <span class="alan-hata" id="insulinTuruHata" aria-live="polite"></span>
+            </div>
+            <div class="form-alani">
+              <label for="cihazlar">Pompa / sensör</label>
+              <input type="text" id="cihazlar" name="cihazlar" maxlength="50" placeholder="Ör. insülin pompası + Guardian sensör" aria-describedby="cihazlarHata">
+              <span class="alan-hata" id="cihazlarHata" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="iki-sutun">
+            <div class="form-alani">
+              <label for="acilKisi">Acil durumda aranacak kişi <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="text" id="acilKisi" name="acilKisi" required minlength="3" maxlength="50" placeholder="Ör. Ayşe Yılmaz (annesi)" aria-describedby="acilKisiHata">
+              <span class="alan-hata" id="acilKisiHata" aria-live="polite"></span>
+            </div>
+            <div class="form-alani">
+              <label for="acilTelefon">Telefon <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="tel" id="acilTelefon" name="acilTelefon" required pattern="0?5[0-9]{2} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}" data-desen-mesaji="Telefonu 05XX XXX XX XX biçiminde gir." placeholder="05XX XXX XX XX" autocomplete="tel" aria-describedby="acilTelefonHata">
+              <span class="alan-hata" id="acilTelefonHata" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="iki-sutun">
+            <div class="form-alani">
+              <label for="doktor">Doktor / klinik</label>
+              <input type="text" id="doktor" name="doktor" maxlength="60" aria-describedby="doktorHata">
+              <span class="alan-hata" id="doktorHata" aria-live="polite"></span>
+            </div>
+            <div class="form-alani">
+              <label for="doktorEposta">Doktor / klinik e-postası</label>
+              <input type="email" id="doktorEposta" name="doktorEposta" maxlength="80" placeholder="ad@ornek.com" aria-describedby="doktorEpostaHata">
+              <span class="alan-hata" id="doktorEpostaHata" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-alani">
+            <label for="ekNotlar">Alerjiler / ek notlar</label>
+            <textarea id="ekNotlar" name="ekNotlar" maxlength="150" placeholder="Ör. penisilin alerjisi" aria-describedby="ekNotlarHata"></textarea>
+            <span class="alan-hata" id="ekNotlarHata" aria-live="polite"></span>
+          </div>
+          <div class="form-alani">
+            <label class="secim"><input type="checkbox" id="onay" name="onay" required aria-describedby="onayHata"> Bu bilgilerin yalnızca bu cihazda saklanacağını anladım. <span class="zorunlu" aria-hidden="true">*</span></label>
+            <span class="alan-hata" id="onayHata" aria-live="polite"></span>
+          </div>
+          <div class="dugme-grubu">
+            <button type="submit" class="btn">Kartı oluştur</button>
+            <button type="button" class="btn btn-ikincil" id="temizleDugme">Temizle</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="onizlemeBaslik">
+        <h2 class="bolum-baslik yazdirma-gizle" id="onizlemeBaslik">Kart önizleme</h2>
+        <p class="kart soluk" id="kartBos">Formu doldurduğunda kartın burada görünecek.</p>
+        <article class="acil-kart gizli" id="acilKart">
+          <div class="acil-kart-ust">
+            <img src="img/mavi-halka.svg" alt="Diyabetin uluslararası simgesi olan mavi halka" width="48" height="48">
+            <div>
+              <h2>TİP 1 DİYABET</h2>
+              <p>İnsülin kullanıyorum · I have type 1 diabetes</p>
+            </div>
+          </div>
+          <dl id="kartBilgileri"></dl>
+          <p class="acil-talimat">Bilincim bulanıksa veya garip davranıyorsam şekerim düşmüş olabilir. Yutabiliyorsam şeker ya da meyve suyu verin. Bilincim kapalıysa ağızdan hiçbir şey vermeyin ve 112'yi arayın.</p>
+        </article>
+        <div class="dugme-grubu ust-bosluk yazdirma-gizle">
+          <button type="button" class="btn btn-ikincil" id="yazdirDugme" disabled>🖨 Kartı yazdır</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="kart bolum yazdirma-gizle" aria-labelledby="hipoBaslik">
+      <h2 id="hipoBaslik">Çevrendekiler için: düşük şeker (hipoglisemi) belirtileri</h2>
+      <div class="izgara izgara-iki">
+        <div>
+          <h3>Belirtiler</h3>
+          <ul>
+            <li>Titreme, terleme, solukluk</li>
+            <li>Çarpıntı, ani açlık hissi</li>
+            <li>Baş dönmesi, bulanık görme</li>
+            <li>Sinirlilik, konsantrasyon kaybı, konuşma bozukluğu</li>
+            <li>Sarhoş gibi görünme, bilinç bulanıklığı</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ne yapılmalı?</h3>
+          <ol>
+            <li>Yutabiliyorsa 15–20 g hızlı şeker verin: glikoz tableti, meyve suyu, şekerli içecek.</li>
+            <li>15 dakika sonra tekrar ölçün, düzelmediyse tekrarlayın.</li>
+            <li>Kişiyi yalnız bırakmayın.</li>
+            <li>Bilinci kapalıysa ağızdan bir şey vermeyin, yan yatırın ve 112'yi arayın.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="container alt-ic">
+      <p>© <span id="yil">2026</span> T1 Pusula · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>Tüm kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="T1 Pusula: set ve sensör değişim takvimi, malzeme stok takibi ve ayarlar.">
+  <title>T1 Pusula | Takvim &amp; Stok</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/takvim.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="container ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="T1 Pusula logosu: mavi halka içinde pusula iğnesi" width="40" height="40">
+        <span>T1 Pusula</span>
+      </a>
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Panel</a></li>
+          <li><a href="glikoz.html">Glikoz</a></li>
+          <li><a href="pompa.html">Pompa</a></li>
+          <li><a href="harita.html">Harita</a></li>
+          <li><a href="takvim.html">Takvim</a></li>
+          <li><a href="yasam.html">Yaşam</a></li>
+          <li><a href="acil.html">Acil Kart</a></li>
+        </ul>
+      </nav>
+      <div class="ust-eylemler">
+        <button class="tema-dugmesi" id="temaDugmesi" type="button" aria-label="Karanlık moda geç" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+        <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="anaMenu">
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="uyari-bandi" role="note">
+    <div class="container">
+      <p>⚕️ Bu site kişisel takip amaçlıdır, tıbbi tavsiye yerine geçmez. İnsülin dozu ve tedavi kararları için doktoruna danış.</p>
+    </div>
+  </div>
+
+  <main id="icerik" class="container">
+    <section class="sayfa-baslik">
+      <h1>Değişim Takvimi &amp; Malzeme</h1>
+      <p>Set, sensör ve rezervuar değişimlerini kaydet. Stoktaki malzemenin kaç gün yeteceğini gör, azalınca uyarı al.</p>
+    </section>
+
+    <div class="izgara izgara-iki bolum">
+      <section class="kart" aria-labelledby="durumBaslik">
+        <h2 id="durumBaslik">Değişim durumu</h2>
+        <div id="degisimKartlari"></div>
+      </section>
+
+      <section class="kart" aria-labelledby="kayitBaslik">
+        <h2 id="kayitBaslik">Değişim kaydet</h2>
+        <form class="form" id="degisimFormu" novalidate>
+          <fieldset class="form-alani">
+            <legend>Ne değişti? <span class="zorunlu" aria-hidden="true">*</span></legend>
+            <div class="secim-grubu">
+              <label class="secim"><input type="radio" name="degisimTuru" value="set" required checked> İnfüzyon seti + rezervuar</label>
+              <label class="secim"><input type="radio" name="degisimTuru" value="sensor" required> Sensör</label>
+            </div>
+            <span class="alan-hata" id="degisimTuruHata" aria-live="polite"></span>
+          </fieldset>
+          <div class="iki-sutun">
+            <div class="form-alani">
+              <label for="degisimBolgesi">Takılan bölge <span class="zorunlu" aria-hidden="true">*</span></label>
+              <select id="degisimBolgesi" name="bolge" required aria-describedby="degisimBolgesiHata"></select>
+              <span class="alan-hata" id="degisimBolgesiHata" aria-live="polite"></span>
+            </div>
+            <div class="form-alani">
+              <label for="degisimZamani">Ne zaman? <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="datetime-local" id="degisimZamani" name="zaman" required data-gecmis="true" aria-describedby="degisimZamaniHata">
+              <span class="alan-hata" id="degisimZamaniHata" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-alani" id="dolumAlani">
+            <label for="dolumMiktari">Rezervuara doldurulan insülin (ünite, isteğe bağlı)</label>
+            <input type="number" id="dolumMiktari" name="dolum" min="1" max="300" step="1" inputmode="numeric" aria-describedby="dolumMiktariHata">
+            <span class="alan-hata" id="dolumMiktariHata" aria-live="polite"></span>
+          </div>
+          <p class="soluk">Kayıt yapıldığında stoktan otomatik olarak düşülür.</p>
+          <button type="submit" class="btn">Değişimi kaydet</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="kart bolum" aria-labelledby="cizelgeBaslik">
+      <h2 id="cizelgeBaslik">Önümüzdeki 14 gün</h2>
+      <ol class="zaman-cizelgesi" id="zamanCizelgesi"></ol>
+    </section>
+
+    <section class="bolum" id="stok" aria-labelledby="stokBaslik">
+      <h2 class="bolum-baslik" id="stokBaslik">Malzeme stoğu</h2>
+      <div class="izgara-otomatik" id="stokKartlari"></div>
+    </section>
+
+    <section class="kart bolum" id="ayarlar" aria-labelledby="ayarBaslik">
+      <h2 id="ayarBaslik">⚙️ Ayarlar</h2>
+      <p class="soluk">Hedef aralığını ve cihaz sürelerini doktorunun önerisine göre ayarla. Varsayılanlar: hedef 70–180 mg/dL, set 3 gün, Guardian sensör 7 gün.</p>
+      <form class="form" id="ayarFormu" novalidate>
+        <div class="iki-sutun">
+          <div class="form-alani">
+            <label for="hedefAlt">Hedef alt sınır (mg/dL)</label>
+            <input type="number" id="hedefAlt" name="hedefAlt" required min="54" max="150" step="1" aria-describedby="hedefAltHata">
+            <span class="alan-hata" id="hedefAltHata" aria-live="polite"></span>
+          </div>
+          <div class="form-alani">
+            <label for="hedefUst">Hedef üst sınır (mg/dL)</label>
+            <input type="number" id="hedefUst" name="hedefUst" required min="120" max="300" step="1" aria-describedby="hedefUstHata">
+            <span class="alan-hata" id="hedefUstHata" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="iki-sutun">
+          <div class="form-alani">
+            <label for="setSuresiGun">Set değişim süresi (gün)</label>
+            <input type="number" id="setSuresiGun" name="setSuresiGun" required min="1" max="7" step="1" aria-describedby="setSuresiGunHata">
+            <span class="alan-hata" id="setSuresiGunHata" aria-live="polite"></span>
+          </div>
+          <div class="form-alani">
+            <label for="sensorSuresiGun">Sensör değişim süresi (gün)</label>
+            <input type="number" id="sensorSuresiGun" name="sensorSuresiGun" required min="1" max="15" step="1" aria-describedby="sensorSuresiGunHata">
+            <span class="alan-hata" id="sensorSuresiGunHata" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="iki-sutun">
+          <div class="form-alani">
+            <label for="rezervuarKapasite">Rezervuar kapasitesi (ünite)</label>
+            <input type="number" id="rezervuarKapasite" name="rezervuarKapasite" required min="100" max="400" step="1" aria-describedby="rezervuarKapasiteHata">
+            <span class="alan-hata" id="rezervuarKapasiteHata" aria-live="polite"></span>
+          </div>
+          <div class="form-alani">
+            <label for="gunlukInsulin">Günlük ortalama toplam insülin (ünite)</label>
+            <input type="number" id="gunlukInsulin" name="gunlukInsulin" required min="5" max="200" step="1" aria-describedby="gunlukInsulinHata">
+            <span class="alan-hata" id="gunlukInsulinHata" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="form-alani">
+          <label for="sehirSecimi">Şehir (hava durumu uyarıları için)</label>
+          <select id="sehirSecimi" name="sehir" required aria-describedby="sehirSecimiHata"></select>
+          <span class="alan-hata" id="sehirSecimiHata" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn">Ayarları kaydet</button>
+      </form>
+
+      <h3>Veri yönetimi</h3>
+      <p class="soluk">Siteyi denemek için iki haftalık örnek veri yükleyebilirsin. Mevcut kayıtların üzerine yazılır.</p>
+      <div class="dugme-grubu">
+        <button type="button" class="btn btn-ikincil" id="ornekVeriDugme">🧪 Örnek veri yükle</button>
+        <button type="button" class="btn btn-tehlike" id="verileriSilDugme">🗑 Tüm kayıtları sil</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="container alt-ic">
+      <p>© <span id="yil">2026</span> T1 Pusula · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>Tüm kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>

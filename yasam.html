@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="T1 Pusula: glikoz durumuna göre beslenme önerileri, karbonhidrat sayacı ve günlük hayat rehberi.">
+  <title>T1 Pusula | Beslenme &amp; Yaşam</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/yasam.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="container ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="T1 Pusula logosu: mavi halka içinde pusula iğnesi" width="40" height="40">
+        <span>T1 Pusula</span>
+      </a>
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Panel</a></li>
+          <li><a href="glikoz.html">Glikoz</a></li>
+          <li><a href="pompa.html">Pompa</a></li>
+          <li><a href="harita.html">Harita</a></li>
+          <li><a href="takvim.html">Takvim</a></li>
+          <li><a href="yasam.html">Yaşam</a></li>
+          <li><a href="acil.html">Acil Kart</a></li>
+        </ul>
+      </nav>
+      <div class="ust-eylemler">
+        <button class="tema-dugmesi" id="temaDugmesi" type="button" aria-label="Karanlık moda geç" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+        <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="anaMenu">
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="uyari-bandi" role="note">
+    <div class="container">
+      <p>⚕️ Bu site kişisel takip amaçlıdır, tıbbi tavsiye yerine geçmez. İnsülin dozu ve tedavi kararları için doktoruna danış.</p>
+    </div>
+  </div>
+
+  <main id="icerik" class="container">
+    <section class="sayfa-baslik">
+      <h1>Beslenme &amp; Günlük Yaşam</h1>
+      <p>Diyabet sadece sayılardan ibaret değil. Şekerine göre ne yapabileceğini, paketli ürünlerin karbonhidratını ve okulda, sporda, seyahatte işine yarayacak ipuçlarını burada bulabilirsin.</p>
+    </section>
+
+    <section class="bolum" aria-labelledby="oneriBolumBaslik">
+      <h2 class="bolum-baslik" id="oneriBolumBaslik">Şekerime göre ne yapmalıyım?</h2>
+      <p class="soluk" id="durumKaynagi"></p>
+      <div class="cipler bolum" role="group" aria-label="Glikoz durumu seç">
+        <button type="button" class="cip durum-cip durum-cok-dusuk" data-durum="cok-dusuk" aria-pressed="false">Çok düşük (&lt;54)</button>
+        <button type="button" class="cip durum-cip durum-dusuk" data-durum="dusuk" aria-pressed="false">Düşük</button>
+        <button type="button" class="cip durum-cip durum-hedef" data-durum="hedef" aria-pressed="false">Hedefte</button>
+        <button type="button" class="cip durum-cip durum-yuksek" data-durum="yuksek" aria-pressed="false">Yüksek</button>
+        <button type="button" class="cip durum-cip durum-cok-yuksek" data-durum="cok-yuksek" aria-pressed="false">Çok yüksek (&gt;250)</button>
+      </div>
+      <div id="oneriDurum"></div>
+      <article class="kart oneri-kart gizli" id="oneriKart" aria-live="polite">
+        <h3 id="oneriBaslik"></h3>
+        <p id="oneriOzet"></p>
+        <ol id="oneriAdimlar"></ol>
+        <h4 id="besinBaslik">Uygun seçenekler</h4>
+        <div class="besin-izgarasi" id="oneriBesinler"></div>
+        <p class="uyari-notu gizli" id="oneriUyari"></p>
+      </article>
+    </section>
+
+    <section class="kart bolum" aria-labelledby="karbBaslik">
+      <h2 id="karbBaslik">🔎 Karbonhidrat sayacı</h2>
+      <p class="soluk">Paketli bir ürünün adını ara, 100 gramındaki karbonhidratı gör ve yediğin miktara göre hesapla. Veriler Open Food Facts açık veritabanından gelir; paketteki etiketle karşılaştırmayı unutma.</p>
+      <form class="arama-formu" id="urunAramaFormu" role="search" novalidate>
+        <label class="ekran-okuyucu" for="urunArama">Ürün adı</label>
+        <input type="search" id="urunArama" name="urun" required minlength="2" maxlength="60" placeholder="Ör. burçak, ayran, simit…" aria-describedby="urunAramaHata">
+        <button type="submit" class="btn">Ara</button>
+      </form>
+      <span class="alan-hata" id="urunAramaHata" aria-live="polite"></span>
+      <div id="urunDurum"></div>
+      <div class="izgara-otomatik" id="urunSonuclari"></div>
+    </section>
+
+    <section class="bolum" aria-labelledby="rehberBaslik">
+      <h2 class="bolum-baslik" id="rehberBaslik">Günlük hayat rehberi</h2>
+      <div class="arac-cubugu">
+        <div class="arac-alani">
+          <label for="rehberArama">Rehberde ara</label>
+          <input type="search" id="rehberArama" placeholder="Ör. alkol, sınav, havaalanı…" autocomplete="off">
+        </div>
+        <div class="cipler" id="rehberCipleri" role="group" aria-label="Rehber kategorisi"></div>
+      </div>
+      <p class="soluk" id="rehberSayisi" aria-live="polite"></p>
+      <div id="rehberDurum"></div>
+      <div class="izgara-otomatik" id="rehberListesi"></div>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="container alt-ic">
+      <p>© <span id="yil">2026</span> T1 Pusula · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>Ürün verileri: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL)</p>
+    </div>
+  </footer>
+</body>
+</html>

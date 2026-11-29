@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="T1 Pusula interaktif vücut haritası: set ve sensör bölgelerinin rotasyonu.">
+  <title>T1 Pusula | Vücut Haritası</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/harita.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="container ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="T1 Pusula logosu: mavi halka içinde pusula iğnesi" width="40" height="40">
+        <span>T1 Pusula</span>
+      </a>
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Panel</a></li>
+          <li><a href="glikoz.html">Glikoz</a></li>
+          <li><a href="pompa.html">Pompa</a></li>
+          <li><a href="harita.html">Harita</a></li>
+          <li><a href="takvim.html">Takvim</a></li>
+          <li><a href="yasam.html">Yaşam</a></li>
+          <li><a href="acil.html">Acil Kart</a></li>
+        </ul>
+      </nav>
+      <div class="ust-eylemler">
+        <button class="tema-dugmesi" id="temaDugmesi" type="button" aria-label="Karanlık moda geç" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+        <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="anaMenu">
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="uyari-bandi" role="note">
+    <div class="container">
+      <p>⚕️ Bu site kişisel takip amaçlıdır, tıbbi tavsiye yerine geçmez. İnsülin dozu ve tedavi kararları için doktoruna danış.</p>
+    </div>
+  </div>
+
+  <main id="icerik" class="container">
+    <section class="sayfa-baslik">
+      <h1>Vücut Haritası</h1>
+      <p>Set ve sensörü hep aynı yere takmak ciltte sertleşmeye (lipohipertrofi) ve insülinin düzensiz emilmesine yol açabilir. Harita, bölgeleri dinlendirmen için hangisinin uygun olduğunu gösterir.</p>
+    </section>
+
+    <div class="harita-duzeni bolum">
+      <section class="kart" aria-labelledby="haritaBaslik">
+        <h2 class="ekran-okuyucu" id="haritaBaslik">Bölge haritası</h2>
+
+        <div class="gorunum-secici" role="radiogroup" aria-label="Gösterilecek cihaz">
+          <input type="radio" name="gorunum" id="gorunumSet" value="set" checked>
+          <label for="gorunumSet">🩹 İnfüzyon seti</label>
+          <input type="radio" name="gorunum" id="gorunumSensor" value="sensor">
+          <label for="gorunumSensor">📡 Sensör</label>
+        </div>
+
+        <div class="vucutlar">
+          <figure class="vucut">
+            <svg viewBox="0 0 200 420" role="group" aria-label="Vücudun önden görünümü">
+              <g aria-hidden="true">
+                <circle class="govde" cx="100" cy="38" r="26"/>
+                <rect class="govde" x="88" y="60" width="24" height="16" rx="6"/>
+                <rect class="govde" x="24" y="80" width="27" height="140" rx="13"/>
+                <rect class="govde" x="149" y="80" width="27" height="140" rx="13"/>
+                <rect class="govde" x="60" y="212" width="37" height="190" rx="16"/>
+                <rect class="govde" x="103" y="212" width="37" height="190" rx="16"/>
+                <rect class="govde" x="55" y="72" width="90" height="155" rx="28"/>
+                <circle class="gobek" cx="100" cy="168" r="3"/>
+              </g>
+              <!-- Önden görünüm: kişinin sağı, ekranın solundadır -->
+              <ellipse class="bolge" data-bolge="karin-sag-ust" cx="78" cy="146" rx="15" ry="13" tabindex="0" role="button"><title>Karın – sağ üst</title></ellipse>
+              <ellipse class="bolge" data-bolge="karin-sol-ust" cx="122" cy="146" rx="15" ry="13" tabindex="0" role="button"><title>Karın – sol üst</title></ellipse>
+              <ellipse class="bolge" data-bolge="karin-sag-alt" cx="78" cy="190" rx="15" ry="13" tabindex="0" role="button"><title>Karın – sağ alt</title></ellipse>
+              <ellipse class="bolge" data-bolge="karin-sol-alt" cx="122" cy="190" rx="15" ry="13" tabindex="0" role="button"><title>Karın – sol alt</title></ellipse>
+              <ellipse class="bolge" data-bolge="uyluk-sag" cx="78" cy="272" rx="13" ry="30" tabindex="0" role="button"><title>Uyluk – sağ</title></ellipse>
+              <ellipse class="bolge" data-bolge="uyluk-sol" cx="122" cy="272" rx="13" ry="30" tabindex="0" role="button"><title>Uyluk – sol</title></ellipse>
+            </svg>
+            <figcaption>Ön</figcaption>
+          </figure>
+
+          <figure class="vucut">
+            <svg viewBox="0 0 200 420" role="group" aria-label="Vücudun arkadan görünümü">
+              <g aria-hidden="true">
+                <circle class="govde" cx="100" cy="38" r="26"/>
+                <rect class="govde" x="88" y="60" width="24" height="16" rx="6"/>
+                <rect class="govde" x="24" y="80" width="27" height="140" rx="13"/>
+                <rect class="govde" x="149" y="80" width="27" height="140" rx="13"/>
+                <rect class="govde" x="60" y="212" width="37" height="190" rx="16"/>
+                <rect class="govde" x="103" y="212" width="37" height="190" rx="16"/>
+                <rect class="govde" x="55" y="72" width="90" height="155" rx="28"/>
+              </g>
+              <!-- Arkadan görünüm: kişinin solu, ekranın solundadır -->
+              <ellipse class="bolge" data-bolge="kol-sol" cx="37" cy="124" rx="10" ry="25" tabindex="0" role="button"><title>Kol arkası – sol</title></ellipse>
+              <ellipse class="bolge" data-bolge="kol-sag" cx="163" cy="124" rx="10" ry="25" tabindex="0" role="button"><title>Kol arkası – sağ</title></ellipse>
+              <ellipse class="bolge" data-bolge="bel-sol" cx="74" cy="172" rx="13" ry="16" tabindex="0" role="button"><title>Bel yanı – sol</title></ellipse>
+              <ellipse class="bolge" data-bolge="bel-sag" cx="126" cy="172" rx="13" ry="16" tabindex="0" role="button"><title>Bel yanı – sağ</title></ellipse>
+              <ellipse class="bolge" data-bolge="kalca-sol" cx="80" cy="222" rx="17" ry="14" tabindex="0" role="button"><title>Kalça üstü – sol</title></ellipse>
+              <ellipse class="bolge" data-bolge="kalca-sag" cx="120" cy="222" rx="17" ry="14" tabindex="0" role="button"><title>Kalça üstü – sağ</title></ellipse>
+            </svg>
+            <figcaption>Arka</figcaption>
+          </figure>
+        </div>
+
+        <ul class="lejant">
+          <li><span class="lejant-renk aktif-bolge"></span>Şu an kullanımda</li>
+          <li><span class="lejant-renk dinlenmis"></span>Dinlenmiş</li>
+          <li><span class="lejant-renk yakin"></span>Son 7 günde kullanıldı</li>
+          <li><span class="lejant-renk sorunlu"></span>Sorunlu (30 günde 2+)</li>
+          <li><span class="lejant-renk onerilen"></span>Önerilen</li>
+        </ul>
+      </section>
+
+      <aside class="kart bolge-detay" aria-labelledby="detayBaslik">
+        <h2 id="detayBaslik">Bir bölge seç</h2>
+        <p class="icgoru" id="oneriMetni"></p>
+        <div id="detayIcerik" aria-live="polite"></div>
+      </aside>
+    </div>
+
+    <section class="kart bolum" aria-labelledby="tabloBaslik">
+      <h2 id="tabloBaslik">Tüm bölgeler</h2>
+      <div class="tablo-sarmal">
+        <table class="veri-tablosu">
+          <thead>
+            <tr>
+              <th scope="col">Bölge</th>
+              <th scope="col">Durum</th>
+              <th scope="col">Son kullanım</th>
+              <th scope="col">Kullanım</th>
+              <th scope="col">Sorun (30 gün)</th>
+            </tr>
+          </thead>
+          <tbody id="bolgeTablosu"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="container alt-ic">
+      <p>© <span id="yil">2026</span> T1 Pusula · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>Tüm kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>

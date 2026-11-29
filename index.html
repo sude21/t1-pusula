@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="T1 Pusula: Tip 1 diyabet için glikoz, insülin pompası ve malzeme takip paneli.">
+  <title>T1 Pusula | Panel</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ortak.js" defer></script>
+  <script src="js/panel.js" defer></script>
+</head>
+<body>
+  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="container ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="T1 Pusula logosu: mavi halka içinde pusula iğnesi" width="40" height="40">
+        <span>T1 Pusula</span>
+      </a>
+      <nav class="ana-menu" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Panel</a></li>
+          <li><a href="glikoz.html">Glikoz</a></li>
+          <li><a href="pompa.html">Pompa</a></li>
+          <li><a href="harita.html">Harita</a></li>
+          <li><a href="takvim.html">Takvim</a></li>
+          <li><a href="yasam.html">Yaşam</a></li>
+          <li><a href="acil.html">Acil Kart</a></li>
+        </ul>
+      </nav>
+      <div class="ust-eylemler">
+        <button class="tema-dugmesi" id="temaDugmesi" type="button" aria-label="Karanlık moda geç" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
+        <button class="menu-dugmesi" id="menuDugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="anaMenu">
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+          <span class="menu-cizgi"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="uyari-bandi" role="note">
+    <div class="container">
+      <p>⚕️ Bu site kişisel takip amaçlıdır, tıbbi tavsiye yerine geçmez. İnsülin dozu ve tedavi kararları için doktoruna danış.</p>
+    </div>
+  </div>
+
+  <main id="icerik" class="container">
+    <section class="sayfa-baslik">
+      <h1 id="selamlama">Merhaba 👋</h1>
+      <p>Glikoz, pompa ve malzeme durumunun bir bakışta özeti.</p>
+    </section>
+
+    <div class="panel-izgarasi">
+      <section class="kart glikoz-kart" id="glikozKart" aria-labelledby="glikozBaslik">
+        <div class="kart-baslik">
+          <h2 id="glikozBaslik">Güncel glikoz</h2>
+          <a href="glikoz.html">Günlük →</a>
+        </div>
+        <div class="glikoz-deger">
+          <span class="glikoz-sayi" id="sonGlikoz">–</span>
+          <span class="glikoz-birim">mg/dL</span>
+          <span class="trend-ok" id="trendOku" aria-hidden="true"></span>
+        </div>
+        <p><span class="durum-rozeti" id="durumRozeti">Henüz ölçüm yok</span> <span class="soluk" id="sonOlcumZamani"></span></p>
+        <p class="soluk" id="trendAciklama"></p>
+
+        <form class="hizli-form" id="hizliOlcumFormu" novalidate>
+          <div class="form-alani">
+            <label for="hizliDeger">Yeni ölçüm (mg/dL)</label>
+            <input type="number" id="hizliDeger" name="deger" required min="20" max="600" step="1" inputmode="numeric" aria-describedby="hizliDegerHata">
+            <span class="alan-hata" id="hizliDegerHata" aria-live="polite"></span>
+          </div>
+          <div class="form-alani">
+            <label for="hizliEtiket">Etiket</label>
+            <select id="hizliEtiket" name="etiket" required aria-describedby="hizliEtiketHata"></select>
+            <span class="alan-hata" id="hizliEtiketHata" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn">Ekle</button>
+        </form>
+      </section>
+
+      <section class="kart panel-iki-sutun" aria-labelledby="grafikBaslik">
+        <div class="kart-baslik">
+          <h2 id="grafikBaslik">Son 24 saat</h2>
+          <span class="soluk" id="hedefAraligiMetni"></span>
+        </div>
+        <div class="grafik-kutusu" id="panelGrafik"></div>
+      </section>
+
+      <section class="kart" aria-labelledby="aralikBaslik">
+        <h2 id="aralikBaslik">Hedefte kalma (7 gün)</h2>
+        <p class="buyuk-sayi" id="hedefYuzdesi">%0</p>
+        <div class="aralik-cubugu" id="aralikCubugu" role="img" aria-label="Hedef aralık dağılımı">
+          <div class="aralik-parca dusuk" id="aralikDusuk"></div>
+          <div class="aralik-parca hedef" id="aralikHedef"></div>
+          <div class="aralik-parca yuksek" id="aralikYuksek"></div>
+        </div>
+        <ul class="lejant">
+          <li><span class="lejant-renk dusuk"></span>Düşük <strong id="lejantDusuk">%0</strong></li>
+          <li><span class="lejant-renk hedef"></span>Hedef <strong id="lejantHedef">%0</strong></li>
+          <li><span class="lejant-renk yuksek"></span>Yüksek <strong id="lejantYuksek">%0</strong></li>
+        </ul>
+        <p class="soluk" id="aralikOlcumSayisi"></p>
+      </section>
+
+      <section class="kart" aria-labelledby="rezervuarBaslik">
+        <div class="kart-baslik">
+          <h2 id="rezervuarBaslik">Rezervuar</h2>
+          <a href="pompa.html">Detay →</a>
+        </div>
+        <p class="buyuk-sayi" id="rezervuarKalan">–</p>
+        <div class="ilerleme"><div class="ilerleme-dolum" id="rezervuarDolum"></div></div>
+        <p class="soluk" id="rezervuarBitis">Henüz rezervuar kaydı yok.</p>
+      </section>
+
+      <section class="kart" aria-labelledby="degisimBaslik">
+        <div class="kart-baslik">
+          <h2 id="degisimBaslik">Sıradaki değişimler</h2>
+          <a href="takvim.html">Takvim →</a>
+        </div>
+        <div id="degisimListesi"></div>
+      </section>
+
+      <section class="kart" aria-labelledby="stokBaslik">
+        <div class="kart-baslik">
+          <h2 id="stokBaslik">Malzeme uyarıları</h2>
+          <a href="takvim.html#stok">Stok →</a>
+        </div>
+        <ul class="uyari-listesi" id="stokUyarilari"></ul>
+      </section>
+
+      <section class="kart" aria-labelledby="havaBaslik">
+        <div class="kart-baslik">
+          <h2 id="havaBaslik">Hava &amp; insülin</h2>
+          <span class="soluk" id="havaSehir"></span>
+        </div>
+        <div id="havaDurum"></div>
+        <div id="havaIcerik" class="gizli">
+          <div class="hava-icerik">
+            <p class="hava-derece" id="havaDerece"></p>
+            <p class="soluk" id="havaDetay"></p>
+          </div>
+          <p id="havaOnerisi"></p>
+        </div>
+      </section>
+
+      <section class="kart oneri-kart panel-iki-sutun" id="neYapmaliKart" aria-labelledby="neYapmaliBaslik">
+        <h2 id="neYapmaliBaslik">Şimdi ne yapmalı?</h2>
+        <p id="neYapmaliMetin">Önce bir ölçüm ekle, durumuna göre öneri gösterelim.</p>
+        <a class="btn btn-kucuk" id="neYapmaliBaglanti" href="yasam.html">Önerileri gör →</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <div class="container alt-ic">
+      <p>© <span id="yil">2026</span> T1 Pusula · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>Tüm kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>
