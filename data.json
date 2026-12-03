@@ -1,0 +1,325 @@
+{
+  "oneriler": {
+    "cok-dusuk": {
+      "baslik": "Çok düşük şeker (54 mg/dL altı): acil durum",
+      "ozet": "Bu seviye hemen müdahale gerektirir. Önce şekeri yükselt, sonra nedenini düşün.",
+      "adimlar": [
+        "Hemen 15–20 g hızlı etkili karbonhidrat al (glikoz tableti, meyve suyu, şekerli içecek).",
+        "15 dakika sonra tekrar ölç; hâlâ 70 mg/dL altındaysa aynı adımı tekrarla.",
+        "Yalnız kalma; yanındakilere şekerinin düştüğünü söyle.",
+        "Düzelene kadar araba kullanma, spor yapma, yüzme.",
+        "Bilinç bulanıksa veya yutamıyorsa ağızdan hiçbir şey verilmez: glukagon uygulanır ve 112 aranır."
+      ],
+      "besinler": [
+        { "ad": "Glikoz tableti", "miktar": "Paketteki değere göre 3–5 adet", "karbonhidrat": 15 },
+        { "ad": "Meyve suyu", "miktar": "150 ml (küçük kutu)", "karbonhidrat": 15 },
+        { "ad": "Şekerli gazlı içecek (light değil)", "miktar": "150 ml", "karbonhidrat": 16 },
+        { "ad": "Bal", "miktar": "1 yemek kaşığı", "karbonhidrat": 17 }
+      ],
+      "uyari": "Çok düşük şeker acil durumdur. Bilinç kaybında ağızdan bir şey verilmez, 112 aranır."
+    },
+    "dusuk": {
+      "baslik": "Düşük şeker (hipoglisemi): 15-15 kuralı",
+      "ozet": "15 g hızlı karbonhidrat al, 15 dakika bekle, tekrar ölç. Hedefe dönene kadar tekrarla.",
+      "adimlar": [
+        "15 g hızlı etkili karbonhidrat al (aşağıdaki seçeneklerden biri).",
+        "15 dakika bekle ve tekrar ölç.",
+        "Hâlâ hedefin altındaysan 15 g daha al.",
+        "Düzeldikten sonra bir sonraki öğüne 1 saatten fazla varsa küçük bir ara öğün ekle (ör. bir dilim ekmek ve peynir).",
+        "Düşüşün nedenini not et: spor, atlanan öğün, beklenenden az yemek gibi. Sık tekrar ediyorsa doktorunla paylaş."
+      ],
+      "besinler": [
+        { "ad": "Glikoz tableti", "miktar": "Paketteki değere göre 3–5 adet", "karbonhidrat": 15 },
+        { "ad": "Meyve suyu", "miktar": "150 ml", "karbonhidrat": 15 },
+        { "ad": "Toz şeker", "miktar": "1 yemek kaşığı (suda eritilmiş)", "karbonhidrat": 13 },
+        { "ad": "Kuru üzüm", "miktar": "2 yemek kaşığı", "karbonhidrat": 15 },
+        { "ad": "Bal", "miktar": "1 yemek kaşığı", "karbonhidrat": 17 }
+      ],
+      "uyari": "Çikolata, kek gibi yağlı besinler şekeri yavaş yükseltir; düşük şekerde ilk tercih olmamalı."
+    },
+    "hedef": {
+      "baslik": "Hedef aralıktasın 🎉",
+      "ozet": "Ara öğün istiyorsan karbonhidratı protein ya da lifle birlikte almak şekerin daha dengeli seyretmesine yardımcı olur.",
+      "adimlar": [
+        "Karbonhidratı protein veya lifle birleştir (ör. elma + bir avuç badem).",
+        "Yediğin karbonhidratı sayıp pompaya girmeyi unutma; paketli ürünler için aşağıdaki karbonhidrat sayacını kullanabilirsin.",
+        "Gün boyunca su içmeye devam et.",
+        "Spor planlıyorsan öncesinde tekrar ölç ve yanına hızlı şeker al."
+      ],
+      "besinler": [
+        { "ad": "Yoğurt", "miktar": "1 kase (200 g)", "karbonhidrat": 8 },
+        { "ad": "Orta boy elma", "miktar": "1 adet", "karbonhidrat": 20 },
+        { "ad": "Badem / ceviz", "miktar": "1 avuç", "karbonhidrat": 3 },
+        { "ad": "Tam buğday ekmeği + beyaz peynir", "miktar": "1 dilim", "karbonhidrat": 13 },
+        { "ad": "Haşlanmış yumurta", "miktar": "1 adet", "karbonhidrat": 1 },
+        { "ad": "Süt", "miktar": "1 su bardağı (200 ml)", "karbonhidrat": 10 },
+        { "ad": "Havuç çubukları + humus", "miktar": "1 küçük tabak", "karbonhidrat": 10 }
+      ],
+      "uyari": ""
+    },
+    "yuksek": {
+      "baslik": "Yüksek şeker",
+      "ozet": "Önce nedenini kontrol et: karbonhidrat sayımı, pompa ve set. Düzeltme için doktorunun planını uygula.",
+      "adimlar": [
+        "Bol su iç.",
+        "Son öğünün karbonhidratının pompaya girildiğini kontrol et.",
+        "Set bölgesini ve hortumu kontrol et: kıvrılma, sızıntı, hava kabarcığı, kızarıklık var mı?",
+        "Düzeltme için pompanın bolus sihirbazını veya doktorunun belirlediği planı kullan.",
+        "1–2 saat sonra tekrar ölç. Açıklanamayan bir yükseklikse Pompa sayfasına \"açıklanamayan yüksek şeker\" olarak kaydet."
+      ],
+      "besinler": [
+        { "ad": "Su", "miktar": "Bol miktarda", "karbonhidrat": 0 },
+        { "ad": "Salatalık", "miktar": "1 adet", "karbonhidrat": 2 },
+        { "ad": "Beyaz peynir", "miktar": "1 dilim", "karbonhidrat": 1 },
+        { "ad": "Ceviz", "miktar": "1 avuç", "karbonhidrat": 2 }
+      ],
+      "uyari": ""
+    },
+    "cok-yuksek": {
+      "baslik": "Çok yüksek şeker (250 mg/dL üstü)",
+      "ozet": "Keton kontrolü yap ve doktorunun yüksek şeker planını uygula. Pompa kullananlarda açıklanamayan yükseklik set sorununa işaret edebilir.",
+      "adimlar": [
+        "Kan veya idrarda keton ölç.",
+        "Keton varsa spor yapma.",
+        "Bol su iç.",
+        "Set tıkanmış ya da yerinden çıkmış olabilir: doktorunun planına göre seti değiştir ve düzeltmeyi uygula.",
+        "1–2 saat içinde düşmüyorsa doktorunu veya diyabet ekibini ara."
+      ],
+      "besinler": [],
+      "uyari": "Bulantı, kusma, karın ağrısı, hızlı nefes alma veya nefeste meyve kokusu varsa (ketoasidoz belirtileri) vakit kaybetmeden acile başvur."
+    }
+  },
+  "rehberKategorileri": {
+    "spor": "🏃 Spor",
+    "yemek": "🍽️ Dışarıda yemek",
+    "sosyal": "🎉 Sosyal hayat",
+    "seyahat": "✈️ Seyahat",
+    "okul-is": "🎓 Okul & iş",
+    "gunluk": "🏠 Günlük yaşam"
+  },
+  "rehber": [
+    {
+      "id": "spor-oncesi",
+      "kategori": "spor",
+      "emoji": "🏋️",
+      "baslik": "Spordan önce ve sonra",
+      "ozet": "Egzersiz şekeri düşürebilir; etkisi saatler sonra, hatta gece bile sürebilir.",
+      "ipuclari": [
+        "Antrenmandan önce ölç; düşük veya düşmekteyse önce karbonhidrat al.",
+        "Çantanda mutlaka hızlı şeker bulunsun.",
+        "Uzun antrenmanlarda arada ölç.",
+        "Spor sonrası ve o gecenin ilerleyen saatlerinde düşük şekere dikkat et.",
+        "Pompanın geçici bazal gibi özelliklerini sporda nasıl kullanacağını doktorunla planla."
+      ]
+    },
+    {
+      "id": "temas-yuzme",
+      "kategori": "spor",
+      "emoji": "🏊",
+      "baslik": "Temas sporları ve yüzme",
+      "ozet": "Pompa ve set darbe, ter ve sudan etkilenebilir.",
+      "ipuclari": [
+        "Pompanın su dayanıklılığını kullanım kılavuzundan kontrol et.",
+        "Pompayı çıkaracaksan ne kadar süre bağlantısız kalabileceğini doktorunla konuş.",
+        "Seti ve sensörü ek bantla sabitle.",
+        "Terleyince bant gevşeyebilir; spordan sonra set bölgesini kontrol et."
+      ]
+    },
+    {
+      "id": "restoran",
+      "kategori": "yemek",
+      "emoji": "🍝",
+      "baslik": "Restoranda karbonhidrat tahmini",
+      "ozet": "Menüde etiket olmadığında porsiyonu gözle tahmin etmeyi öğrenmek işini kolaylaştırır.",
+      "ipuclari": [
+        "Bir yumruk büyüklüğünde pişmiş pilav veya makarna yaklaşık 40–45 g karbonhidrattır.",
+        "Ekmek sepetini unutma: her dilimi hesaba kat.",
+        "Soslar ve tatlı marineler gizli şeker içerebilir.",
+        "Yemek gecikecekse bolus zamanlamasını doktorunla konuştuğun şekilde ayarla.",
+        "Emin olamadığın yemeklerden 2 saat sonra ölçüp not al; bir dahakine daha iyi tahmin edersin."
+      ]
+    },
+    {
+      "id": "pizza-fastfood",
+      "kategori": "yemek",
+      "emoji": "🍕",
+      "baslik": "Pizza ve fast food",
+      "ozet": "Yağlı yemekler şekeri geç yükseltir; yükseliş saatler sonra gelebilir.",
+      "ipuclari": [
+        "Bu tür yemeklerden sonra 2–3 saat sonra da ölç.",
+        "Pompanın uzatılmış (yayılmış) bolus özelliği varsa doktorunla bu yemekler için kullanımını konuş.",
+        "Yanına salata eklemek ve gazlı içecek yerine su seçmek işini kolaylaştırır.",
+        "Glikoz günlüğüne \"pizza akşamı\" gibi not düş; zamanla örüntüyü görürsün."
+      ]
+    },
+    {
+      "id": "kafe",
+      "kategori": "yemek",
+      "emoji": "☕",
+      "baslik": "Kafe içecekleri",
+      "ozet": "Şuruplu kahveler ve hazır içecekler beklenenden çok şeker içerebilir.",
+      "ipuclari": [
+        "Şuruplu ve kremalı kahvelerde 30 g'dan fazla şeker olabilir; şurupsuz iste.",
+        "Süt de karbonhidrat içerir: 200 ml süt yaklaşık 10 g.",
+        "Taze sıkılmış meyve suyu şekeri çok hızlı yükseltir.",
+        "Light / şekersiz içecekler düşük şekerde işe yaramaz ama günlük tüketimde iyi bir seçenektir."
+      ]
+    },
+    {
+      "id": "arkadaslar",
+      "kategori": "sosyal",
+      "emoji": "🤝",
+      "baslik": "Arkadaşlarına ne anlatmalı?",
+      "ozet": "Yakın çevrenin düşük şekeri tanıması, acil bir durumda en büyük güvencen olur.",
+      "ipuclari": [
+        "Düşük şeker belirtilerini anlat: titreme, terleme, solukluk, sinirlilik, konuşma bozukluğu.",
+        "Ne yapacaklarını söyle: şeker ver, yalnız bırakma.",
+        "Bilincin kapalıysa ağızdan bir şey vermemeleri ve 112'yi aramaları gerektiğini anlat.",
+        "Acil durum kartının nerede olduğunu göster.",
+        "Pompa ya da sensör alarmının ne anlama geldiğini kısaca açıkla."
+      ]
+    },
+    {
+      "id": "alkol",
+      "kategori": "sosyal",
+      "emoji": "🍷",
+      "baslik": "Alkol ve diyabet",
+      "ozet": "Alkol saatler sonra, özellikle gece düşük şekere yol açabilir.",
+      "ipuclari": [
+        "Yasal yaşın altındaysan alkol hiç yok.",
+        "Alkol karaciğerin şeker üretimini baskılar; düşüş saatler sonra gelebilir.",
+        "Aç karnına içme; yanında karbonhidrat içeren bir şey ye.",
+        "Yatmadan önce ölç; gerekirse ara öğün al.",
+        "Düşük şeker belirtileri sarhoşlukla karışabilir; yanındakiler diyabetin olduğunu bilsin."
+      ]
+    },
+    {
+      "id": "konser-festival",
+      "kategori": "sosyal",
+      "emoji": "🎸",
+      "baslik": "Konser, festival, gece dışarıda",
+      "ozet": "Uzun, hareketli ve kalabalık geceler için küçük bir hazırlık çantası yeterli.",
+      "ipuclari": [
+        "Çantana hızlı şeker, ölçüm cihazı ve yedek set koy.",
+        "Telefonunun şarjı dolu olsun; sensör uygulaması için önemli.",
+        "Kalabalıkta sete çarpılabilir; ek bantla sabitle.",
+        "Dans da bir egzersizdir; gece boyunca ve sonrasında ölçmeyi unutma."
+      ]
+    },
+    {
+      "id": "havaalani",
+      "kategori": "seyahat",
+      "emoji": "🛂",
+      "baslik": "Havaalanı ve güvenlik kontrolü",
+      "ozet": "Biraz hazırlıkla güvenlik kontrolü sorunsuz geçer.",
+      "ipuclari": [
+        "Diyabet malzemelerini gösteren doktor raporu (tercihen İngilizce) taşı.",
+        "İnsülin ve malzemeleri el bagajında taşı; bagaj bölümünde donabilir.",
+        "Medtronic gibi birçok üretici, pompa ve sensörün röntgen cihazından ve tüm vücut tarayıcıdan geçirilmemesini önerir; elle arama isteyebilirsin.",
+        "Kendi cihazının kullanım kılavuzundaki seyahat önerilerini kontrol et."
+      ]
+    },
+    {
+      "id": "yedek-malzeme",
+      "kategori": "seyahat",
+      "emoji": "🎒",
+      "baslik": "Yedek malzeme kuralı",
+      "ozet": "Seyahatte malzeme bulmak zor olabilir; ihtiyacın olandan fazlasını götür.",
+      "ipuclari": [
+        "Seyahat süresinin en az iki katı kadar set, rezervuar ve sensör götür.",
+        "Pompa arızasına karşı doktorunun önerdiği yedek planı (ör. insülin kalemi) yanında bulundur.",
+        "Yedek pil veya şarj aletini unutma.",
+        "Sıcak yerlerde insülini soğutucu çantada taşı."
+      ]
+    },
+    {
+      "id": "saat-dilimi",
+      "kategori": "seyahat",
+      "emoji": "🌍",
+      "baslik": "Saat dilimi değişimi",
+      "ozet": "Pompanın saati, bazal insülin profilin için önemlidir.",
+      "ipuclari": [
+        "Varınca pompanın saatini yerel saate ayarla.",
+        "Uzun uçuşlarda daha sık ölç.",
+        "Büyük saat farkı olan yolculuklardan önce doktorunla plan yap."
+      ]
+    },
+    {
+      "id": "sinav",
+      "kategori": "okul-is",
+      "emoji": "📝",
+      "baslik": "Sınav dönemi",
+      "ozet": "Stres ve heyecan şekeri yükseltebilir, uzun sınavlarda ise düşüş yaşanabilir.",
+      "ipuclari": [
+        "Sınavdan önce ölç.",
+        "Sıraya hızlı şeker ve su koy.",
+        "Sınavda ölçüm cihazı ve sensör kullanımı için okulundan önceden izin al.",
+        "Uykusuzluk da şekeri etkiler; sınav haftasında uyku düzenine dikkat et."
+      ]
+    },
+    {
+      "id": "bilgilendirme",
+      "kategori": "okul-is",
+      "emoji": "🏫",
+      "baslik": "Okulda ve işte bilgilendirme",
+      "ozet": "En az bir kişinin durumundan haberdar olması seni güvende tutar.",
+      "ipuclari": [
+        "Sınıfta veya iş yerinde en az bir kişiye düşük şekeri ve ne yapılacağını anlat.",
+        "Çekmecende hızlı şeker bulundur.",
+        "Ölçüm ve atıştırma için kısa molalara ihtiyacın olabileceğini önceden söyle."
+      ]
+    },
+    {
+      "id": "araba",
+      "kategori": "gunluk",
+      "emoji": "🚗",
+      "baslik": "Araba kullanmadan önce",
+      "ozet": "Düşük şeker dikkat ve tepki süresini bozar.",
+      "ipuclari": [
+        "Direksiyona geçmeden önce ölç.",
+        "Birçok rehber, şeker 90 mg/dL'nin altındaysa araç kullanılmamasını önerir.",
+        "Arabada her zaman hızlı şeker bulundur.",
+        "Uzun yolda mola verip tekrar ölç."
+      ]
+    },
+    {
+      "id": "gece",
+      "kategori": "gunluk",
+      "emoji": "🌙",
+      "baslik": "Gece ve uyku",
+      "ozet": "Gece düşüşleri fark edilmeyebilir; sensör alarmları burada çok değerli.",
+      "ipuclari": [
+        "Yatmadan önce ölç.",
+        "Sensör alarmlarını sessize alma.",
+        "Komodinde hızlı şeker bulundur.",
+        "Kâbus, gece terlemesi ya da sabah baş ağrısı gece düşüklüğünün işareti olabilir."
+      ]
+    },
+    {
+      "id": "hasta-gun",
+      "kategori": "gunluk",
+      "emoji": "🤒",
+      "baslik": "Hastalık günleri",
+      "ozet": "Ateş ve enfeksiyon şekeri yükseltebilir, keton riskini artırır.",
+      "ipuclari": [
+        "Yemek yiyemesen bile bazal insülini kesme; doktorunun hasta gün planını uygula.",
+        "Daha sık ölç ve keton kontrol et.",
+        "Bol sıvı al.",
+        "Kusma varsa ve sıvıları tutamıyorsan doktoruna ulaş."
+      ]
+    },
+    {
+      "id": "tukenmislik",
+      "kategori": "gunluk",
+      "emoji": "💙",
+      "baslik": "Diyabet tükenmişliği",
+      "ozet": "Her gün onlarca karar vermek yorucudur. Bunu hissetmek normal ve yalnız değilsin.",
+      "ipuclari": [
+        "Mükemmel değerler hedefleme; küçük, ulaşılabilir hedefler koy.",
+        "Ailenle ve sağlık ekibinle nasıl hissettiğini konuş.",
+        "Diyabet destek grupları ve diğer Tip 1'lilerle tanışmak iyi gelebilir.",
+        "Gerekirse psikolojik destek almaktan çekinme."
+      ]
+    }
+  ]
+}
