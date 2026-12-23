@@ -126,6 +126,20 @@ Her iki API de anahtarsızdır; depoda gizli bilgi bulunmaz. Öneri içerikleri 
 | Beslenme & Yaşam | ![Yaşam masaüstü](img/ekran/yasam-masaustu.png) | ![Yaşam telefon](img/ekran/yasam-telefon.png) |
 | Acil Kart | ![Acil kart masaüstü](img/ekran/acil-masaustu.png) | ![Acil kart telefon](img/ekran/acil-telefon.png) |
 
+Yukarıdaki görüntüler, sayfalar örnek veriyle doldurulduktan sonra alınmıştır.
+
+### Gerçek telefonda görünüm
+
+Aşağıdaki görüntüler, yayındaki sitenin (sude21.github.io/t1-pusula) bir Android telefonda açılmasıyla alınmıştır. Sayfalar örnek veri yüklenmeden, ilk açılış hâliyle gösterilmektedir.
+
+| Panel | Mobil menü (açık) | Glikoz Günlüğü | Pompa & Set |
+|---|---|---|---|
+| <img src="img/ekran/gercek-telefon/panel.png" alt="Panel sayfası telefonda" width="200"> | <img src="img/ekran/gercek-telefon/mobil-menu.png" alt="Mobilde açılan menü" width="200"> | <img src="img/ekran/gercek-telefon/glikoz.png" alt="Glikoz günlüğü telefonda" width="200"> | <img src="img/ekran/gercek-telefon/pompa.png" alt="Pompa ve set sayfası telefonda" width="200"> |
+
+| Vücut Haritası | Takvim & Stok | Beslenme & Yaşam | Acil Kart |
+|---|---|---|---|
+| <img src="img/ekran/gercek-telefon/harita.png" alt="Vücut haritası telefonda" width="200"> | <img src="img/ekran/gercek-telefon/takvim.png" alt="Takvim ve stok sayfası telefonda" width="200"> | <img src="img/ekran/gercek-telefon/yasam.png" alt="Beslenme ve yaşam sayfası telefonda" width="200"> | <img src="img/ekran/gercek-telefon/acil.png" alt="Acil kart sayfası telefonda" width="200"> |
+
 ## Yerelde çalıştırma
 
 `data.json` dosyası `fetch` ile okunduğundan, `index.html` dosyaya çift tıklanarak açıldığında bazı bölümler yüklenmez. Proje VS Code **Live Server** eklentisiyle açılmalıdır (sağ tık → *Open with Live Server*).
@@ -140,7 +154,15 @@ Projenin konusu, kapsamı ve özellik listesi tarafımdan belirlenmiştir. Gliko
 
 ### Yapay zekâ desteği
 
-Kodlama aşamasında yapay zekâ araçlarından yardım alınmıştır. Bu destek, HTML, CSS ve JavaScript dosyalarının ilk sürümünün yazılmasında ve bazı ek özelliklerin (karbonhidrat sayacı, hava durumu uyarısı, acil kart) önerilmesinde kullanılmıştır. Oluşturulan kod tarafımdan incelenmiş, test edilmiş ve gerekli düzenlemeler yapılmıştır.
+Kodlama aşamasında yapay zekâ aracı olarak **Claude (Anthropic)** kullanılmıştır. Bu destek, HTML, CSS ve JavaScript dosyalarının ilk sürümünün yazılmasında kullanılmıştır. Ayrıca kendi belirlediğim bölümlere ek olarak öneri istenmiş; gelen öneriler arasından karbonhidrat sayacı, hava durumu uyarısı ve acil kart, abimin ihtiyaçlarına uygun bulunarak tarafımdan seçilip projeye dahil edilmiştir. Oluşturulan kod tarafımdan incelenmiş ve test edilmiştir.
+
+Test sürecinde tespit edilen sorunlar ve yapılan düzeltmeler:
+
+- **Mobilde yatay taşma:** Telefon genişliğinde bazı kartların ve tabloların ekrandan taştığı görüldü. Grid sütunları `minmax(0, 1fr)` olacak şekilde, kartlar `min-width: 0` ile düzenlendi; geniş tablolar kaydırılabilir bir kapsayıcıya alındı.
+- **Karbonhidrat sayacı:** Open Food Facts'in eski arama adresinin hata (503) verdiği ve yeni arama servisinin besin değeri döndürmediği fark edildi. Arama ve ürün detayı iki ayrı istek hâline getirilerek karbonhidrat bilgisi ürün detayından alınacak şekilde değiştirildi.
+- **Satır içi stil:** HTML içinde kalan iki `style` niteliği, yönergedeki "tek harici stil dosyası" kuralına uymak için `style.css` içindeki sınıflara taşındı.
+- **Güvenlik:** Takvim sayfasında adres çubuğundaki `#` değerinin doğrudan seçici olarak kullanıldığı bir kod bloğu, hatalı veya kötü niyetli bir adresle sayfayı bozabileceği için kaldırıldı.
+- **İçerik:** Öneri ve rehber metinleri abimin kullandığı cihazlara (Medtronic Guardian sensör, tüplü pompa) ve mg/dL birimine göre uyarlandı.
 
 ### Test
 
@@ -148,7 +170,7 @@ Site, aşağıdaki yöntemlerle test edilmiştir:
 
 - **VS Code Live Server:** Tüm sayfalar yerel sunucuda açılarak formlar, filtreler, karanlık mod ve `data.json` yüklemesi denenmiştir.
 - **Tarayıcı geliştirici araçları (F12 → cihaz görünümü):** Sayfalar telefon, tablet ve masaüstü genişliklerinde incelenmiş; menünün mobilde açılıp kapandığı ve taşma olmadığı kontrol edilmiştir. Konsolda hata olmadığı doğrulanmıştır.
-- **Gerçek cihaz:** Yayındaki site telefondan açılarak tüm sayfalar denenmiştir.
+- **Gerçek cihaz:** Yayındaki site telefondan açılarak tüm sayfalar denenmiştir (ekran görüntüleri: "Gerçek telefonda görünüm" bölümü).
 - **Hata durumları:** İnternet bağlantısı kesilerek API'lerin hata mesajı ve "Tekrar dene" düğmesi kontrol edilmiştir.
 
 ### Yayına alma
